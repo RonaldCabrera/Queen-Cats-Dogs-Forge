@@ -9,9 +9,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.pevori.queencats.QueenCats;
-import net.pevori.queencats.entity.custom.PrincessCatEntity;
 import net.pevori.queencats.entity.custom.QueenDogEntity;
-import net.pevori.queencats.entity.variants.HumanoidCatVariant;
 import net.pevori.queencats.entity.variants.HumanoidDogVariant;
 import software.bernie.geckolib3.renderers.geo.GeoEntityRenderer;
 

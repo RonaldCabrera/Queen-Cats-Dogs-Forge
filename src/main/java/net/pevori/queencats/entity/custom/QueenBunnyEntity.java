@@ -1,7 +1,6 @@
 package net.pevori.queencats.entity.custom;
 
 import net.minecraft.Util;
-
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.DifficultyInstance;
@@ -14,13 +13,15 @@ import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.DyeItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.pevori.queencats.entity.ModEntityTypes;
 import net.pevori.queencats.entity.variants.HumanoidBunnyVariant;
-import net.pevori.queencats.entity.variants.HumanoidCatVariant;
 import net.pevori.queencats.item.ModItems;
 
 import javax.annotation.Nullable;

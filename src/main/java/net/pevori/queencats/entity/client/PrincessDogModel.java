@@ -2,7 +2,6 @@ package net.pevori.queencats.entity.client;
 
 import net.minecraft.resources.ResourceLocation;
 import net.pevori.queencats.QueenCats;
-import net.pevori.queencats.entity.custom.PrincessCatEntity;
 import net.pevori.queencats.entity.custom.PrincessDogEntity;
 import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
 import software.bernie.geckolib3.core.processor.IBone;

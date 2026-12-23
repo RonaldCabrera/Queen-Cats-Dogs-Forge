@@ -127,5 +127,43 @@
             "queencats:humanoid_cow_milk_2",
             "queencats:humanoid_cow_milk_3"
         ]
+    },
+
+    "humanoid_sheep_ambient": {
+        "subtitle": "queencats.humanoid_sheep_ambient",
+        "sounds": [
+            "queencats:humanoid_sheep_ambient_1",
+            "queencats:humanoid_sheep_ambient_2",
+            "queencats:humanoid_sheep_ambient_3"
+        ]},
+    "humanoid_sheep_eat": {
+        "subtitle": "queencats.humanoid_sheep_eat",
+        "sounds": [
+            "queencats:humanoid_sheep_ambient_1",
+            "queencats:humanoid_sheep_ambient_2",
+            "queencats:humanoid_sheep_ambient_3"
+        ]
+    },
+    "humanoid_sheep_hurt": {
+        "subtitle": "queencats.humanoid_sheep_hurt",
+        "sounds": [
+            "queencats:humanoid_sheep_ambient_1",
+            "queencats:humanoid_sheep_ambient_2",
+            "queencats:humanoid_sheep_ambient_3"
+        ]
+    },
+    "humanoid_sheep_death": {
+        "subtitle": "queencats.humanoid_sheep_death",
+        "sounds": [
+            "queencats:humanoid_sheep_ambient_1",
+            "queencats:humanoid_sheep_ambient_2",
+            "queencats:humanoid_sheep_ambient_3"
+        ]
+    },
+    "humanoid_sheep_shear": {
+        "subtitle": "queencats.humanoid_sheep_shear",
+        "sounds": [
+            "queencats:humanoid_sheep_shear"
+        ]
     }
 }

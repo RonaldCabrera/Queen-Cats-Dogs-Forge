@@ -3,7 +3,6 @@ package net.pevori.queencats.entity.client;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.pevori.queencats.QueenCats;
-import net.pevori.queencats.entity.custom.PrincessCatEntity;
 import net.pevori.queencats.entity.custom.QueenDogEntity;
 import software.bernie.geckolib3.core.event.predicate.AnimationEvent;
 import software.bernie.geckolib3.core.processor.IBone;
