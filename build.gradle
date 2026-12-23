@@ -25,7 +25,7 @@ apply plugin: 'org.parchmentmc.librarian.forgegradle'
 apply plugin: 'org.spongepowered.mixin'
 
 
-version = '1.0.6-1.19.2-Forge'
+version = '1.0.7-1.19.2-Forge'
 group = 'net.pevori.queencats' // http://maven.apache.org/guides/mini/guide-naming-conventions.html
 archivesBaseName = 'queencats'
 
@@ -184,7 +184,6 @@ dependencies {
 mixin {
     // MixinGradle Settings
     add sourceSets.main, 'mixins.queencats.refmap.json'
-    config 'mixins.queencats.json'
 }
 
 // Example for how to get properties into the manifest for reading at runtime.

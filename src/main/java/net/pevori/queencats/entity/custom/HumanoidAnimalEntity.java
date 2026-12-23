@@ -3,6 +3,9 @@ package net.pevori.queencats.entity.custom;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -24,6 +27,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 
 import net.minecraftforge.network.NetworkHooks;
+import net.pevori.queencats.entity.variants.HumanoidAnimalVariant;
 import net.pevori.queencats.gui.menu.HumanoidAnimalMenu;
 import org.jetbrains.annotations.Nullable;
 
@@ -270,5 +274,41 @@ public class HumanoidAnimalEntity extends TamableAnimal implements ContainerList
     @Override
     public void openCustomInventoryScreen(Player pPlayer) {
 
+    }
+
+    /* TAMED */
+    protected static final EntityDataAccessor<Boolean> SITTING =
+            SynchedEntityData.defineId(HumanoidAnimalEntity.class, EntityDataSerializers.BOOLEAN);
+
+    public void setSitting(boolean sitting) {
+        this.entityData.set(SITTING, sitting);
+        this.setOrderedToSit(sitting);
+    }
+
+    public boolean isSitting() {
+        return this.entityData.get(SITTING);
+    }
+
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(SITTING, false);
+        this.entityData.define(DATA_ID_TYPE_VARIANT, 0);
+    }
+
+    /* VARIANTS */
+    protected static final EntityDataAccessor<Integer> DATA_ID_TYPE_VARIANT =
+            SynchedEntityData.defineId(HumanoidAnimalEntity.class, EntityDataSerializers.INT);
+
+    public HumanoidAnimalVariant getVariant() {
+        return HumanoidAnimalVariant.byId(this.getTypeVariant() & 255);
+    }
+
+    private int getTypeVariant() {
+        return this.entityData.get(DATA_ID_TYPE_VARIANT);
+    }
+
+    public void setVariant(HumanoidAnimalVariant variant) {
+        this.entityData.set(DATA_ID_TYPE_VARIANT, variant.getId() & 255);
     }
 }

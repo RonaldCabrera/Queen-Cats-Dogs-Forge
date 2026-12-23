@@ -15,6 +15,8 @@
   "item.queencats.princess_bunny_spawn_egg": "Generar Princesa Conejo",
   "item.queencats.queen_cow_spawn_egg": "Generar Reina Vaca",
   "item.queencats.princess_cow_spawn_egg": "Generar Princesa Vaca",
+  "item.queencats.queen_sheep_spawn_egg": "Generar Reina Oveja",
+  "item.queencats.princess_sheep_spawn_egg": "Generar Princesa Oveja",
 
   "entity.queencats.queen_cat": "Reina Gato",
   "entity.queencats.princess_cat": "Princesa Gato",
@@ -28,18 +30,21 @@
   "entity.queencats.queen_cow": "Reina Vaca",
   "entity.queencats.princess_cow": "Princesa Vaca",
 
+  "entity.queencats.queen_sheep": "Reina Oveja",
+  "entity.queencats.princess_sheep": "Princesa Oveja",
+
   "queencats.humanoid_cat_ambient": "Maullidos de Gato Humanoide",
-  "queencats.humanoid_cat_eat": "Gato Humanoide Comiendo",
+  "queencats.humanoid_cat_eat": "Gato Humanoide Come",
   "queencats.humanoid_cat_hurt": "Gato Humanoide Herido",
   "queencats.humanoid_cat_death": "Gato Humanoide Muere",
 
   "queencats.humanoid_dog_ambient": "Ladridos de Perro Humanoide",
-  "queencats.humanoid_dog_eat": "Perro Humanoide Comiendo",
+  "queencats.humanoid_dog_eat": "Perro Humanoide Come",
   "queencats.humanoid_dog_hurt": "Perro Humanoide Herido",
   "queencats.humanoid_dog_death": "Perro Humanoide Muere",
 
   "queencats.humanoid_bunny_ambient": "Ronroneo de Conejo Humanoide",
-  "queencats.humanoid_bunny_eat": "Conejo Humanoide Comiendo",
+  "queencats.humanoid_bunny_eat": "Conejo Humanoide Come",
   "queencats.humanoid_bunny_hurt": "Conejo Humanoide Herido",
   "queencats.humanoid_bunny_death": "Conejo Humanoide Muere",
 
@@ -47,5 +52,10 @@
   "queencats.humanoid_cow_eat": "Vaca Humanoide Come",
   "queencats.humanoid_cow_hurt": "Vaca Humanoide Herido",
   "queencats.humanoid_cow_death": "Vaca Humanoide Muere",
-  "queencats.humanoid_cow_milk": "Vaca Humanoide Ordeñada"
+  "queencats.humanoid_cow_milk": "Vaca Humanoide Ordeñada",
+
+  "queencats.humanoid_sheep_ambient": "Balido de Oveja Humanoide",
+  "queencats.humanoid_sheep_eat": "Oveja Humanoide Come",
+  "queencats.humanoid_sheep_hurt": "Oveja Humanoide Herido",
+  "queencats.humanoid_sheep_death": "Oveja Humanoide Muere"
 }

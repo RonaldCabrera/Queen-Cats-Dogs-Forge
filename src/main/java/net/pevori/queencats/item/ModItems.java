@@ -11,8 +11,7 @@ import net.pevori.queencats.QueenCats;
 import net.pevori.queencats.entity.ModEntityTypes;
 
 public class ModItems {
-    public static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(ForgeRegistries.ITEMS, QueenCats.MOD_ID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, QueenCats.MOD_ID);
 
     public static final RegistryObject<Item> GOLDEN_FISH = ITEMS.register("golden_fish",
             () -> new GlintedItem(new GlintedItem.Properties().food(Foods.GOLDEN_APPLE).tab(ModCreativeModeTab.QUEENCATS_TAB)));
@@ -24,7 +23,7 @@ public class ModItems {
             () -> new GlintedItem(new GlintedItem.Properties().tab(ModCreativeModeTab.QUEENCATS_TAB)));
 
     public static final RegistryObject<Item> KEMOMIMI_POTION = ITEMS.register("kemomimi_potion",
-            () -> new GlintedItem(new GlintedItem.Properties().tab(ModCreativeModeTab.QUEENCATS_TAB)));
+            () -> new KemomimiPotion(new KemomimiPotion.Properties().tab(ModCreativeModeTab.QUEENCATS_TAB)));
 
     public static final RegistryObject<Item> QUEEN_CAT_SPAWN_EGG = ITEMS.register("queen_cat_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntityTypes.QUEEN_CAT,0xF3F7FA, 0xB9EDFE,
@@ -56,6 +55,14 @@ public class ModItems {
 
     public static final RegistryObject<Item> PRINCESS_COW_SPAWN_EGG = ITEMS.register("princess_cow_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntityTypes.PRINCESS_COW,0xF3F7FA, 0x1D140E,
+                    new Item.Properties().tab(ModCreativeModeTab.QUEENCATS_TAB)));
+
+    public static final RegistryObject<Item> QUEEN_SHEEP_SPAWN_EGG = ITEMS.register("queen_sheep_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntityTypes.QUEEN_SHEEP,0xF3F7FA, 0xA020F0,
+                    new Item.Properties().tab(ModCreativeModeTab.QUEENCATS_TAB)));
+
+    public static final RegistryObject<Item> PRINCESS_SHEEP_SPAWN_EGG = ITEMS.register("princess_sheep_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntityTypes.PRINCESS_SHEEP,0xF3F7FA, 0x1D140E,
                     new Item.Properties().tab(ModCreativeModeTab.QUEENCATS_TAB)));
 
     public static void register(IEventBus eventBus){

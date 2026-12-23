@@ -37,6 +37,11 @@ public class ModSounds {
     public static RegistryObject<SoundEvent> HUMANOID_COW_DEATH = registerSoundEvent("humanoid_cow_death");
     public static RegistryObject<SoundEvent> HUMANOID_COW_MILK = registerSoundEvent("humanoid_cow_milk");
 
+    public static RegistryObject<SoundEvent> HUMANOID_SHEEP_AMBIENT = registerSoundEvent("humanoid_sheep_ambient");
+    public static RegistryObject<SoundEvent> HUMANOID_SHEEP_EAT = registerSoundEvent("humanoid_sheep_eat");
+    public static RegistryObject<SoundEvent> HUMANOID_SHEEP_HURT = registerSoundEvent("humanoid_sheep_hurt");
+    public static RegistryObject<SoundEvent> HUMANOID_SHEEP_DEATH = registerSoundEvent("humanoid_sheep_death");
+    public static RegistryObject<SoundEvent> HUMANOID_SHEEP_SHEAR = registerSoundEvent("humanoid_sheep_shear");
 
     public static RegistryObject<SoundEvent> HUMANOID_ENTITY_SILENT = registerSoundEvent("humanoid_entity_silent");
 

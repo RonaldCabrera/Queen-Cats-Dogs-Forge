@@ -28,6 +28,7 @@ public class QueenCats {
     public static boolean enableDogSounds = true;
     public static boolean enableBunnySounds = true;
     public static boolean enableCowSounds = true;
+    public static boolean enableSheepSounds = true;
 
     public QueenCats() {
         IEventBus eventBus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -40,6 +41,7 @@ public class QueenCats {
         enableDogSounds = QueenCatsConfig.SERVER.enable_humanoid_dog_sounds.get();
         enableBunnySounds = QueenCatsConfig.SERVER.enable_humanoid_bunny_sounds.get();
         enableCowSounds = QueenCatsConfig.SERVER.enable_humanoid_cow_sounds.get();
+        enableSheepSounds = QueenCatsConfig.SERVER.enable_humanoid_sheep_sounds.get();
 
         ModItems.register(eventBus);
         ModSounds.register(eventBus);
@@ -59,11 +61,13 @@ public class QueenCats {
         EntityRenderers.register(ModEntityTypes.QUEEN_DOG.get(), QueenDogRenderer::new);
         EntityRenderers.register(ModEntityTypes.QUEEN_BUNNY.get(), QueenBunnyRenderer::new);
         EntityRenderers.register(ModEntityTypes.QUEEN_COW.get(), QueenCowRenderer::new);
+        EntityRenderers.register(ModEntityTypes.QUEEN_SHEEP.get(), QueenSheepRenderer::new);
 
         EntityRenderers.register(ModEntityTypes.PRINCESS_CAT.get(), PrincessCatRenderer::new);
         EntityRenderers.register(ModEntityTypes.PRINCESS_DOG.get(), PrincessDogRenderer::new);
         EntityRenderers.register(ModEntityTypes.PRINCESS_BUNNY.get(), PrincessBunnyRenderer::new);
         EntityRenderers.register(ModEntityTypes.PRINCESS_COW.get(), PrincessCowRenderer::new);
+        EntityRenderers.register(ModEntityTypes.PRINCESS_SHEEP.get(), PrincessSheepRenderer::new);
 
         ModMenuTypes.registerScreen(event);
     }

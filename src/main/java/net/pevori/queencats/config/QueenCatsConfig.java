@@ -14,6 +14,7 @@ public class QueenCatsConfig {
         public final ConfigValue<Boolean> enable_humanoid_dog_sounds;
         public final ConfigValue<Boolean> enable_humanoid_bunny_sounds;
         public final ConfigValue<Boolean> enable_humanoid_cow_sounds;
+        public final ConfigValue<Boolean> enable_humanoid_sheep_sounds;
 
         public Server(ForgeConfigSpec.Builder builder) {
             builder.push("Humanoid Animal Sounds");
@@ -25,6 +26,8 @@ public class QueenCatsConfig {
                     .define("Enable Humanoid Bunny Sounds", true);
             this.enable_humanoid_cow_sounds = builder.translation("text.queencats.config.enable_humanoid_cow_sounds")
                     .define("Enable Humanoid Cow Sounds", true);
+            this.enable_humanoid_sheep_sounds = builder.translation("text.queencats.config.enable_humanoid_sheep_sounds")
+                    .define("Enable Humanoid Sheep Sounds", true);
             builder.pop();
 
         }
