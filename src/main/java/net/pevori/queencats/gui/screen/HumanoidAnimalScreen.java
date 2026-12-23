@@ -1,7 +1,6 @@
 package net.pevori.queencats.gui.screen;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -12,7 +11,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.pevori.queencats.QueenCats;
 import net.pevori.queencats.entity.custom.HumanoidAnimalEntity;
 import net.pevori.queencats.gui.menu.HumanoidAnimalMenu;
-import org.joml.Quaternionf;
 
 public class HumanoidAnimalScreen extends AbstractContainerScreen<HumanoidAnimalMenu> {
     public static final ResourceLocation TEXTURE = new ResourceLocation(QueenCats.MOD_ID, "textures/gui/container/humanoid_animal.png");

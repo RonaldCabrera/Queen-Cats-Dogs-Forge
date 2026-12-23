@@ -24,7 +24,7 @@ public class ModItems {
             () -> new GlintedItem(new GlintedItem.Properties()));
 
     public static final RegistryObject<Item> KEMOMIMI_POTION = ITEMS.register("kemomimi_potion",
-            () -> new GlintedItem(new GlintedItem.Properties()));
+            () -> new KemomimiPotion(new KemomimiPotion.Properties()));
 
     public static final RegistryObject<Item> QUEEN_CAT_SPAWN_EGG = ITEMS.register("queen_cat_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntityTypes.QUEEN_CAT,0xF3F7FA, 0xB9EDFE,
@@ -56,6 +56,14 @@ public class ModItems {
 
     public static final RegistryObject<Item> PRINCESS_COW_SPAWN_EGG = ITEMS.register("princess_cow_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntityTypes.PRINCESS_COW,0xF3F7FA, 0x1D140E,
+                    new Item.Properties()));
+
+    public static final RegistryObject<Item> QUEEN_SHEEP_SPAWN_EGG = ITEMS.register("queen_sheep_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntityTypes.QUEEN_SHEEP,0xF3F7FA, 0x403424,
+                    new Item.Properties()));
+
+    public static final RegistryObject<Item> PRINCESS_SHEEP_SPAWN_EGG = ITEMS.register("princess_sheep_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntityTypes.PRINCESS_SHEEP,0xF3F7FA, 0x1D140E,
                     new Item.Properties()));
 
     public static void register(IEventBus eventBus){

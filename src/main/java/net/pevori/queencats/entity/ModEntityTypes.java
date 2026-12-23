@@ -39,6 +39,11 @@ public class ModEntityTypes {
                     .sized(queenSizeWidth, queenSizeHeight)
                     .build(new ResourceLocation(QueenCats.MOD_ID, "queen_cow").toString()));
 
+    public static final RegistryObject<EntityType<QueenSheepEntity>> QUEEN_SHEEP = ENTITY_TYPES.register("queen_sheep",
+            () -> EntityType.Builder.of(QueenSheepEntity::new, MobCategory.CREATURE)
+                    .sized(queenSizeWidth, queenSizeHeight)
+                    .build(new ResourceLocation(QueenCats.MOD_ID, "queen_sheep").toString()));
+
     public static final RegistryObject<EntityType<PrincessCatEntity>> PRINCESS_CAT = ENTITY_TYPES.register("princess_cat",
             () -> EntityType.Builder.of(PrincessCatEntity::new, MobCategory.CREATURE)
                     .sized(princessSizeWidth, princessSizeHeight)
@@ -58,6 +63,11 @@ public class ModEntityTypes {
             () -> EntityType.Builder.of(PrincessCowEntity::new, MobCategory.CREATURE)
                     .sized(princessSizeWidth, princessSizeHeight)
                     .build(new ResourceLocation(QueenCats.MOD_ID, "princess_cow").toString()));
+
+    public static final RegistryObject<EntityType<PrincessSheepEntity>> PRINCESS_SHEEP = ENTITY_TYPES.register("princess_sheep",
+            () -> EntityType.Builder.of(PrincessSheepEntity::new, MobCategory.CREATURE)
+                    .sized(princessSizeWidth, princessSizeHeight)
+                    .build(new ResourceLocation(QueenCats.MOD_ID, "princess_sheep").toString()));
 
     public static void register(IEventBus eventBus){
         ENTITY_TYPES.register(eventBus);

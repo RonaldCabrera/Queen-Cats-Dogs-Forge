@@ -1,0 +1,89 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.humanoidsheep.idle": {
+			"loop": true,
+			"animation_length": 2.375,
+			"bones": {
+				"tail": {
+					"rotation": [0, "math.sin(query.anim_time*150)*25", 0]
+				},
+				"head": {
+					"position": [0, "math.sin(query.anim_time*75)*0.10", 0]
+				},
+				"arm_right": {
+					"rotation": [0, 0, "math.sin(query.anim_time*150)*-5"]
+				},
+				"arm_left": {
+					"rotation": [0, 0, "math.sin(query.anim_time*150)*5"]
+				}
+			}
+		},
+		"animation.humanoidsheep.walk": {
+			"loop": true,
+			"animation_length": 2.375,
+			"bones": {
+				"leg_left": {
+					"rotation": ["math.sin(query.anim_time*450)*-25", 0, 0]
+				},
+				"leg_right": {
+					"rotation": ["math.sin(query.anim_time*450)*25", 0, 0]
+				},
+				"tail": {
+					"rotation": [0, "math.sin(query.anim_time*300)*25", 0]
+				},
+				"arm_right": {
+					"rotation": ["math.sin(query.anim_time*450)*25", 0, 0]
+				},
+				"arm_left": {
+					"rotation": ["math.sin(query.anim_time*450)*-25", 0, 0]
+				},
+				"rightArmJacket": {
+					"rotation": ["math.sin(query.anim_time*450)*25", 0, 0]
+				},
+				"leftArmJacket": {
+					"rotation": ["math.sin(query.anim_time*450)*-25", 0, 0]
+				}
+			}
+		},
+		"animation.humanoidsheep.sitting": {
+			"loop": true,
+			"animation_length": 16.5833,
+			"bones": {
+				"leg_right": {
+					"rotation": ["-87 - this", "8 - this", "-this"]
+				},
+				"leg_left": {
+					"rotation": ["-87 - this", "-8 - this", "-this"]
+				},
+				"root": {
+					"position": [0, -7, 0]
+				},
+				"head": {
+					"rotation": [0, 0, 0],
+					"position": [0, 0, 0]
+				},
+				"body": {
+					"rotation": [1, 0, 0]
+				},
+				"jacket": {
+					"rotation": [1, 0, 0],
+					"position": [0, 0, 0.06]
+				}
+			}
+		},
+		"animation.humanoidsheep.attack": {
+			"loop": true,
+			"animation_length": 0.4583,
+			"bones": {
+				"arm_right": {
+					"rotation": ["math.sin(query.anim_time*400)*-100", "math.sin(query.anim_time*400)*-10", 0]
+				},
+				"arm_left": {
+					"rotation": ["math.sin(query.anim_time*400)*-100", "math.sin(query.anim_time*400)*10", 0]
+				}
+			}
+		}
+	},
+	"geckolib_format_version": 2
+}

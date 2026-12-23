@@ -1,15 +1,12 @@
 package net.pevori.queencats.sound;
 
-
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraftforge.common.util.ForgeSoundType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.pevori.queencats.QueenCats;
-
 
 public class ModSounds {
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS =
@@ -36,6 +33,12 @@ public class ModSounds {
     public static RegistryObject<SoundEvent> HUMANOID_COW_HURT = registerSoundEvent("humanoid_cow_hurt");
     public static RegistryObject<SoundEvent> HUMANOID_COW_DEATH = registerSoundEvent("humanoid_cow_death");
     public static RegistryObject<SoundEvent> HUMANOID_COW_MILK = registerSoundEvent("humanoid_cow_milk");
+
+    public static RegistryObject<SoundEvent> HUMANOID_SHEEP_AMBIENT = registerSoundEvent("humanoid_sheep_ambient");
+    public static RegistryObject<SoundEvent> HUMANOID_SHEEP_EAT = registerSoundEvent("humanoid_sheep_eat");
+    public static RegistryObject<SoundEvent> HUMANOID_SHEEP_HURT = registerSoundEvent("humanoid_sheep_hurt");
+    public static RegistryObject<SoundEvent> HUMANOID_SHEEP_DEATH = registerSoundEvent("humanoid_sheep_death");
+    public static RegistryObject<SoundEvent> HUMANOID_SHEEP_SHEAR = registerSoundEvent("humanoid_sheep_shear");
 
     public static RegistryObject<SoundEvent> HUMANOID_ENTITY_SILENT = registerSoundEvent("humanoid_entity_silent");
 

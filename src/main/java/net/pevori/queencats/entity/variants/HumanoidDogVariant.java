@@ -3,7 +3,7 @@ package net.pevori.queencats.entity.variants;
 import java.util.Arrays;
 import java.util.Comparator;
 
-public enum HumanoidDogVariant {
+public enum HumanoidDogVariant implements HumanoidAnimalVariant {
     SHIRO(0),
     HUSKY(1),
     CREAM(2),

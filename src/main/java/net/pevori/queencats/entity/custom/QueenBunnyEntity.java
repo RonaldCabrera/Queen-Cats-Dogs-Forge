@@ -22,8 +22,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.pevori.queencats.entity.ModEntityTypes;
 import net.pevori.queencats.entity.variants.HumanoidBunnyVariant;
-import net.pevori.queencats.entity.variants.HumanoidCatVariant;
-import net.pevori.queencats.entity.variants.HumanoidCowVariant;
 import net.pevori.queencats.item.ModItems;
 
 import javax.annotation.Nullable;
