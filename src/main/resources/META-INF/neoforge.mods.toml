@@ -1,0 +1,36 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0"
+
+[[mods]]
+modId="queencats"
+version="${file.jarVersion}"
+displayName="Queen Cats & Dogs"
+displayURL="https://www.curseforge.com/minecraft/mc-mods/queen-cats-dogs"
+logoFile="icon.png"
+credits="Queen Cats & Princess Cat Textures and Models by Asamasa: https://mcpedl.com/queen-cats-addon/"
+authors="Pevori"
+description='''
+This is an unofficial port of the Minecraft Bedrock Addon known as Queen Cats!
+'''
+
+[[dependencies.queencats]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.queencats]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.queencats]]
+modId="geckolib"
+type="required"
+versionRange="[4.8,)"
+ordering="NONE"
+side="BOTH"

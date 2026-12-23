@@ -4,9 +4,9 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.pevori.queencats.QueenCats;
 import net.pevori.queencats.entity.custom.QueenCowEntity;
+import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.constant.DataTickets;
-import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
-import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.model.data.EntityModelData;
 
@@ -14,10 +14,10 @@ public class QueenCowModel extends GeoModel<QueenCowEntity> {
     @Override
     public ResourceLocation getModelResource(QueenCowEntity object) {
         if(object.hasItemInSlot(EquipmentSlot.CHEST)){
-            return new ResourceLocation(QueenCats.MOD_ID, "geo/humanoid_cow_armor.geo.json");
+            return ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "geo/humanoid_cow_armor.geo.json");
         }
 
-        return new ResourceLocation(QueenCats.MOD_ID, "geo/humanoid_cow.geo.json");
+        return ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "geo/humanoid_cow.geo.json");
     }
 
     @Override
@@ -27,15 +27,14 @@ public class QueenCowModel extends GeoModel<QueenCowEntity> {
 
     @Override
     public ResourceLocation getAnimationResource(QueenCowEntity animatable) {
-        return new ResourceLocation(QueenCats.MOD_ID, "animations/humanoid_cow.animation.json");
+        return ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "animations/humanoid_cow.animation.json");
     }
 
-    @SuppressWarnings({ "unchecked", "rawtypes" })
     @Override
     public void setCustomAnimations(QueenCowEntity animatable, long instanceId, AnimationState<QueenCowEntity> animationState) {
         super.setCustomAnimations(animatable, instanceId, animationState);
 
-        CoreGeoBone head = getAnimationProcessor().getBone("head");
+        GeoBone head = getAnimationProcessor().getBone("head");
         EntityModelData entityData = animationState.getData(DataTickets.ENTITY_MODEL_DATA);
 
         if (head != null) {

@@ -24,8 +24,10 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -38,12 +40,15 @@ import net.pevori.queencats.item.ModItems;
 import net.pevori.queencats.sound.ModSounds;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.*;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.instance.SingletonAnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.RawAnimation;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -103,7 +108,7 @@ public class HumanoidSheepEntity extends HumanoidAnimalEntity implements GeoEnti
 
     @Override
     public void aiStep() {
-        if (this.getCommandSenderWorld().isClientSide()) {
+        if (this.level().isClientSide()) {
             this.eatGrassTimer = Math.max(0, this.eatGrassTimer - 1);
         }
         super.aiStep();
@@ -129,25 +134,25 @@ public class HumanoidSheepEntity extends HumanoidAnimalEntity implements GeoEnti
     }
 
     /* ANIMATIONS */
-    private PlayState predicate(software.bernie.geckolib.core.animation.AnimationState animationState) {
+    private PlayState predicate(AnimationState<HumanoidSheepEntity> animationState) {
         if (this.isSitting()) {
-            animationState.getController().setAnimation(RawAnimation.begin().then("animation.humanoidsheep.sitting", Animation.LoopType.LOOP));
+            animationState.getController().setAnimation(RawAnimation.begin().thenLoop("animation.humanoidsheep.sitting"));
             return PlayState.CONTINUE;
         }
 
         if (animationState.isMoving()) {
-            animationState.getController().setAnimation(RawAnimation.begin().then("animation.humanoidsheep.walk", Animation.LoopType.LOOP));
+            animationState.getController().setAnimation(RawAnimation.begin().thenLoop("animation.humanoidsheep.walk"));
             return PlayState.CONTINUE;
         }
 
-        animationState.getController().setAnimation(RawAnimation.begin().then("animation.humanoidsheep.idle", Animation.LoopType.LOOP));
+        animationState.getController().setAnimation(RawAnimation.begin().thenLoop("animation.humanoidsheep.idle"));
         return PlayState.CONTINUE;
     }
 
-    private PlayState attackPredicate(AnimationState state){
-        if(this.swinging && state.getController().getAnimationState().equals(AnimationController.State.STOPPED)){
+    private PlayState attackPredicate(AnimationState<HumanoidSheepEntity> state) {
+        if (this.swinging && state.getController().getAnimationState().equals(AnimationController.State.STOPPED)) {
             state.getController().forceAnimationReset();
-            state.getController().setAnimation(RawAnimation.begin().then("animation.humanoidsheep.attack", Animation.LoopType.PLAY_ONCE));
+            state.getController().setAnimation(RawAnimation.begin().thenPlay("animation.humanoidsheep.attack"));
             this.swinging = false;
         }
 
@@ -156,10 +161,8 @@ public class HumanoidSheepEntity extends HumanoidAnimalEntity implements GeoEnti
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController(this, "controller",
-                0, this::predicate));
-        controllers.add(new AnimationController(this, "attackController",
-                0, this::attackPredicate));
+        controllers.add(new AnimationController<>(this, "controller", 0, this::predicate));
+        controllers.add(new AnimationController<>(this, "attackController", 0, this::attackPredicate));
     }
 
     @Override
@@ -215,7 +218,7 @@ public class HumanoidSheepEntity extends HumanoidAnimalEntity implements GeoEnti
     /* INTERACTION */
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
-        Level level = this.getCommandSenderWorld();
+        Level level = this.level();
         ItemStack itemStack = player.getItemInHand(hand);
         Item item = itemStack.getItem();
 
@@ -230,7 +233,7 @@ public class HumanoidSheepEntity extends HumanoidAnimalEntity implements GeoEnti
                 return InteractionResult.PASS;
             }
 
-            if (!player.getAbilities().instabuild && !this.getCommandSenderWorld().isClientSide) {
+            if (!player.getAbilities().instabuild && !level.isClientSide) {
                 itemStack.shrink(1);
             }
 
@@ -239,7 +242,7 @@ public class HumanoidSheepEntity extends HumanoidAnimalEntity implements GeoEnti
             return InteractionResult.CONSUME;
         }
 
-        if (isTame() && this.isOwnedBy(player) && !player.isShiftKeyDown() && !this.getCommandSenderWorld().isClientSide && hand == InteractionHand.MAIN_HAND) {
+        if (isTame() && this.isOwnedBy(player) && !player.isShiftKeyDown() && !level.isClientSide && hand == InteractionHand.MAIN_HAND) {
             setSitting(!isSitting());
             return InteractionResult.SUCCESS;
         }
@@ -248,7 +251,7 @@ public class HumanoidSheepEntity extends HumanoidAnimalEntity implements GeoEnti
             if (!level.isClientSide && this.readyForShearing()) {
                 this.shear(SoundSource.PLAYERS);
                 this.gameEvent(GameEvent.SHEAR, player);
-                itemStack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
+                itemStack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
                 return InteractionResult.SUCCESS;
             }
             return InteractionResult.CONSUME;
@@ -273,12 +276,16 @@ public class HumanoidSheepEntity extends HumanoidAnimalEntity implements GeoEnti
 
     private DyeColor getMixedColor(DyeColor first, DyeColor second) {
         Level level = this.level();
-        CraftingContainer dyes = createDyeContainer(first, second);
+        CraftingInput input = CraftingInput.of(2, 1, List.of(
+                new ItemStack(DyeItem.byColor(first)),
+                new ItemStack(DyeItem.byColor(second))
+        ));
 
-        Optional<CraftingRecipe> recipe = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, dyes, level);
+        Optional<RecipeHolder<CraftingRecipe>> recipe = level.getRecipeManager()
+                .getRecipeFor(RecipeType.CRAFTING, input, level);
 
         if (recipe.isPresent()) {
-            ItemStack result = recipe.get().assemble(dyes, level.registryAccess());
+            ItemStack result = recipe.get().value().assemble(input, level.registryAccess());
 
             if (result.getItem() instanceof DyeItem dye) {
                 return dye.getDyeColor();
@@ -289,8 +296,8 @@ public class HumanoidSheepEntity extends HumanoidAnimalEntity implements GeoEnti
         return level.random.nextBoolean() ? first : second;
     }
 
+    @SuppressWarnings("unused")
     private static CraftingContainer createDyeContainer(DyeColor first, DyeColor second) {
-        // The grid needs a menu to report changes to; this one does nothing.
         AbstractContainerMenu dummyMenu = new AbstractContainerMenu(null, -1) {
             @Override
             public ItemStack quickMoveStack(Player player, int slot) {
@@ -313,8 +320,11 @@ public class HumanoidSheepEntity extends HumanoidAnimalEntity implements GeoEnti
         if (color == DyeColor.WHITE) {
             return new float[]{0.9019608F, 0.9019608F, 0.9019608F};
         }
-        float[] rgb = color.getTextureDiffuseColors();
-        return new float[]{rgb[0] * 0.75F, rgb[1] * 0.75F, rgb[2] * 0.75F};
+        int argb = color.getTextureDiffuseColor(); // ARGB int in 1.21.1
+        float r = ((argb >> 16) & 0xFF) / 255.0F;
+        float g = ((argb >> 8) & 0xFF) / 255.0F;
+        float b = (argb & 0xFF) / 255.0F;
+        return new float[]{r * 0.75F, g * 0.75F, b * 0.75F};
     }
 
     public static DyeColor generateDefaultColor(RandomSource random) {
@@ -330,7 +340,7 @@ public class HumanoidSheepEntity extends HumanoidAnimalEntity implements GeoEnti
     /* SHEARING */
     @Override
     public void shear(SoundSource source) {
-        this.getCommandSenderWorld().playSound(null, this, this.getShearSound(), source, 1.0f, 1.0f);
+        this.level().playSound(null, this, this.getShearSound(), source, 1.0f, 1.0f);
         this.setSheared(true);
         int count = 1 + this.random.nextInt(3);
 
@@ -373,13 +383,8 @@ public class HumanoidSheepEntity extends HumanoidAnimalEntity implements GeoEnti
         return this.entityData.get(SITTING);
     }
 
-    @Override
-    public boolean canBeLeashed(Player player) {
-        return false;
-    }
-
     public void startGrowth() {
-        QueenSheepEntity queen = ModEntityTypes.QUEEN_SHEEP.get().create(this.getCommandSenderWorld());
+        QueenSheepEntity queen = ModEntityTypes.QUEEN_SHEEP.get().create(this.level());
 
         queen.moveTo(this.getX(), this.getY(), this.getZ(), this.getYRot(), this.getXRot());
         queen.setNoAi(this.isNoAi());
@@ -393,20 +398,20 @@ public class HumanoidSheepEntity extends HumanoidAnimalEntity implements GeoEnti
 
         queen.setPersistenceRequired();
         queen.setOwnerUUID(this.getOwnerUUID());
-        queen.setTame(true);
+        queen.setTame(true, false);
         queen.setSitting(this.isSitting());
 
-        this.getCommandSenderWorld().addFreshEntity(queen);
+        this.level().addFreshEntity(queen);
         this.discard();
     }
 
     /* DATA */
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(SITTING, false);
-        this.entityData.define(SHEARED, false);
-        this.entityData.define(COLOR, (byte) 0);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(SITTING, false);
+        builder.define(SHEARED, false);
+        builder.define(COLOR, (byte) 0);
     }
 
     @Override
@@ -426,9 +431,8 @@ public class HumanoidSheepEntity extends HumanoidAnimalEntity implements GeoEnti
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType,
-                                        @Nullable SpawnGroupData spawnData, @Nullable CompoundTag tag) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @Nullable SpawnGroupData spawnGroupData) {
         this.setColor(generateDefaultColor(level.getRandom()));
-        return super.finalizeSpawn(level, difficulty, spawnType, spawnData, tag);
+        return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
     }
 }

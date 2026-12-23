@@ -7,7 +7,7 @@ import net.pevori.queencats.entity.custom.PrincessSheepEntity;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class PrincessSheepRenderer extends GeoEntityRenderer<PrincessSheepEntity> {
-    private static final ResourceLocation TEXTURE = new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_sheep/humanoid_sheep.png");
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_sheep/humanoid_sheep.png");
 
     public PrincessSheepRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new PrincessSheepModel());

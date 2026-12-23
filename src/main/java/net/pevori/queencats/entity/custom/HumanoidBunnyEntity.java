@@ -11,27 +11,28 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.scores.Team;
 import net.pevori.queencats.QueenCats;
 import net.pevori.queencats.entity.variants.HumanoidBunnyVariant;
 import net.pevori.queencats.item.ModItems;
 import net.pevori.queencats.sound.ModSounds;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.*;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.instance.SingletonAnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.RawAnimation;
 
 public class HumanoidBunnyEntity extends HumanoidAnimalEntity implements GeoEntity {
-    private AnimatableInstanceCache factory = new SingletonAnimatableInstanceCache(this);
+    private final AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
     protected Item itemForTaming = ModItems.GOLDEN_WHEAT.get();
     protected Item itemForGrowth = ModItems.KEMOMIMI_POTION.get();
     protected Ingredient itemForHealing = Ingredient.of(Items.CARROT, Items.WHEAT, ModItems.GOLDEN_WHEAT.get(), Items.GOLDEN_CARROT);
@@ -51,7 +52,7 @@ public class HumanoidBunnyEntity extends HumanoidAnimalEntity implements GeoEnti
         return null;
     }
 
-    public boolean isAlmond(){
+    public boolean isAlmond() {
         String name = this.getName().getString();
         return name.toLowerCase().contains(pekoSan);
     }
@@ -63,37 +64,33 @@ public class HumanoidBunnyEntity extends HumanoidAnimalEntity implements GeoEnti
 
     @Override
     protected SoundEvent getAmbientSound() {
-        if(!QueenCats.enableBunnySounds){
+        if (!QueenCats.enableBunnySounds) {
             return ModSounds.HUMANOID_ENTITY_SILENT.get();
         }
-
         return ModSounds.HUMANOID_BUNNY_AMBIENT.get();
     }
 
     @Override
     public SoundEvent getEatingSound(ItemStack stack) {
-        if(!QueenCats.enableBunnySounds){
+        if (!QueenCats.enableBunnySounds) {
             return ModSounds.HUMANOID_ENTITY_SILENT.get();
         }
-
         return ModSounds.HUMANOID_BUNNY_EAT.get();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        if(!QueenCats.enableBunnySounds){
+        if (!QueenCats.enableBunnySounds) {
             return ModSounds.HUMANOID_ENTITY_SILENT.get();
         }
-
         return ModSounds.HUMANOID_BUNNY_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        if(!QueenCats.enableBunnySounds){
+        if (!QueenCats.enableBunnySounds) {
             return ModSounds.HUMANOID_ENTITY_SILENT.get();
         }
-
         return ModSounds.HUMANOID_BUNNY_DEATH.get();
     }
 
@@ -102,46 +99,43 @@ public class HumanoidBunnyEntity extends HumanoidAnimalEntity implements GeoEnti
         this.playSound(SoundEvents.RABBIT_JUMP, 0.15f, 1.0f);
     }
 
-    private PlayState predicate(AnimationState animationState) {
+    private PlayState predicate(AnimationState<HumanoidBunnyEntity> animationState) {
         if (this.isSitting()) {
-            animationState.getController().setAnimation(RawAnimation.begin().then("animation.humanoidbunny.sitting", Animation.LoopType.LOOP));
+            animationState.getController().setAnimation(RawAnimation.begin().thenLoop("animation.humanoidbunny.sitting"));
             return PlayState.CONTINUE;
         }
 
         if (animationState.isMoving()) {
-            animationState.getController().setAnimation(RawAnimation.begin().then("animation.humanoidbunny.walk", Animation.LoopType.LOOP));
+            animationState.getController().setAnimation(RawAnimation.begin().thenLoop("animation.humanoidbunny.walk"));
             return PlayState.CONTINUE;
         }
 
-        animationState.getController().setAnimation(RawAnimation.begin().then("animation.humanoidbunny.idle", Animation.LoopType.LOOP));
+        animationState.getController().setAnimation(RawAnimation.begin().thenLoop("animation.humanoidbunny.idle"));
         return PlayState.CONTINUE;
     }
 
-    private PlayState attackPredicate(AnimationState state) {
-        if(this.swinging && state.getController().getAnimationState().equals(AnimationController.State.STOPPED)) {
+    private PlayState attackPredicate(AnimationState<HumanoidBunnyEntity> state) {
+        if (this.swinging && state.getController().getAnimationState().equals(AnimationController.State.STOPPED)) {
             state.getController().forceAnimationReset();
-            state.getController().setAnimation(RawAnimation.begin().then("animation.humanoidbunny.attack", Animation.LoopType.PLAY_ONCE));
+            state.getController().setAnimation(RawAnimation.begin().thenPlay("animation.humanoidbunny.attack"));
             this.swinging = false;
         }
-
         return PlayState.CONTINUE;
     }
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController(this, "controller",
-                0, this::predicate));
-        controllers.add(new AnimationController(this, "attackController",
-                0, this::attackPredicate));
+        controllers.add(new AnimationController<>(this, "controller", 0, this::predicate));
+        controllers.add(new AnimationController<>(this, "attackController", 0, this::attackPredicate));
     }
 
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
-        return factory;
+        return cache;
     }
 
     /* TAMEABLE ENTITY */
-    public void setSitting(boolean sitting){
+    public void setSitting(boolean sitting) {
         this.entityData.set(SITTING, sitting);
         this.setOrderedToSit(sitting);
     }
@@ -165,20 +159,10 @@ public class HumanoidBunnyEntity extends HumanoidAnimalEntity implements GeoEnti
     }
 
     @Override
-    protected void defineSynchedData(){
-        super.defineSynchedData();
-        this.entityData.define(SITTING, false);
-        this.entityData.define(DATA_ID_TYPE_VARIANT, 0);
-    }
-
-    @Override
-    public Team getTeam() {
-        return super.getTeam();
-    }
-
-    @Override
-    public boolean canBeLeashed(Player pPlayer) {
-        return false;
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(SITTING, false);
+        builder.define(DATA_ID_TYPE_VARIANT, 0);
     }
 
     /* VARIANTS */

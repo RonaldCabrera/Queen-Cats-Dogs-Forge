@@ -6,6 +6,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FastColor;
 import net.minecraft.world.item.DyeColor;
 import net.pevori.queencats.QueenCats;
 import net.pevori.queencats.entity.custom.HumanoidSheepEntity;
@@ -16,44 +17,51 @@ import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 
 public class PrincessSheepWoolLayer extends GeoRenderLayer<PrincessSheepEntity> {
     private static final ResourceLocation TEXTURE =
-            new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_sheep/humanoid_sheep_wool.png");
+            ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_sheep/humanoid_sheep_wool.png");
 
     public PrincessSheepWoolLayer(GeoRenderer<PrincessSheepEntity> entityRendererIn) {
         super(entityRendererIn);
     }
 
     @Override
-    public void render(PoseStack poseStack, PrincessSheepEntity animatable, BakedGeoModel bakedModel, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
-        float blue;
-        float green;
+    public void render(PoseStack poseStack, PrincessSheepEntity animatable, BakedGeoModel bakedModel,
+                       RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer,
+                       float partialTick, int packedLight, int packedOverlay) {
+        final int colorTransitionTicks = 25;
+        final int totalColors = DyeColor.values().length;
+
         float red;
+        float green;
+        float blue;
 
-        final int COLOR_TRANSITION_TICKS = 25;
-        final int TOTAL_COLORS = DyeColor.values().length;
+        if (animatable.hasCustomName() && "jeb_".equals(animatable.getName().getString())) {
+            int colorCycleIndex = (animatable.getAge() / colorTransitionTicks) + animatable.getId();
+            int currentColorIndex = colorCycleIndex % totalColors;
+            int nextColorIndex = (colorCycleIndex + 1) % totalColors;
 
-        if (animatable.hasCustomName() && animatable.getName().getString().equals("jeb_")) {
-            int colorCycleIndex = (animatable.getAge() / COLOR_TRANSITION_TICKS) + animatable.getId();
-            int currentColorIndex = colorCycleIndex % TOTAL_COLORS;
-            int nextColorIndex = (colorCycleIndex + 1) % TOTAL_COLORS;
+            float transitionProgress = ((animatable.getAge() % colorTransitionTicks) + partialTick) / colorTransitionTicks;
 
-            float transitionProgress = ((animatable.getAge() % COLOR_TRANSITION_TICKS) + partialTick) / COLOR_TRANSITION_TICKS;
+            float[] currentColorRgb = HumanoidSheepEntity.getRgbColor(DyeColor.byId(currentColorIndex));
+            float[] nextColorRgb = HumanoidSheepEntity.getRgbColor(DyeColor.byId(nextColorIndex));
 
-            float[] currentColorRGB = HumanoidSheepEntity.getRgbColor(DyeColor.byId(currentColorIndex));
-            float[] nextColorRGB = HumanoidSheepEntity.getRgbColor(DyeColor.byId(nextColorIndex));
-
-            red = currentColorRGB[0] * (1.0f - transitionProgress) + nextColorRGB[0] * transitionProgress;
-            green = currentColorRGB[1] * (1.0f - transitionProgress) + nextColorRGB[1] * transitionProgress;
-            blue = currentColorRGB[2] * (1.0f - transitionProgress) + nextColorRGB[2] * transitionProgress;
-
-        }
-        else {
-            float[] defaultColorRGB = HumanoidSheepEntity.getRgbColor(animatable.getColor());
-            red = defaultColorRGB[0];
-            green = defaultColorRGB[1];
-            blue = defaultColorRGB[2];
+            red = currentColorRgb[0] * (1.0F - transitionProgress) + nextColorRgb[0] * transitionProgress;
+            green = currentColorRgb[1] * (1.0F - transitionProgress) + nextColorRgb[1] * transitionProgress;
+            blue = currentColorRgb[2] * (1.0F - transitionProgress) + nextColorRgb[2] * transitionProgress;
+        } else {
+            float[] defaultColorRgb = HumanoidSheepEntity.getRgbColor(animatable.getColor());
+            red = defaultColorRgb[0];
+            green = defaultColorRgb[1];
+            blue = defaultColorRgb[2];
         }
 
-        var woolRenderType = RenderType.entityCutoutNoCull(TEXTURE);
+        int argb = FastColor.ARGB32.color(
+                255,
+                Math.round(red * 255.0F),
+                Math.round(green * 255.0F),
+                Math.round(blue * 255.0F)
+        );
+
+        RenderType woolRenderType = RenderType.entityCutoutNoCull(TEXTURE);
 
         this.getRenderer().reRender(
                 this.getDefaultBakedModel(animatable),
@@ -65,10 +73,8 @@ public class PrincessSheepWoolLayer extends GeoRenderLayer<PrincessSheepEntity> 
                 partialTick,
                 packedLight,
                 OverlayTexture.NO_OVERLAY,
-                red,
-                green,
-                blue,
-                1.0F);
+                argb
+        );
 
         super.render(poseStack, animatable, bakedModel, renderType, bufferSource, buffer, partialTick, packedLight, packedOverlay);
     }

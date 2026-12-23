@@ -2,6 +2,7 @@ package net.pevori.queencats.entity.variants;
 
 import java.util.Arrays;
 import java.util.Comparator;
+
 public enum HumanoidCatVariant implements HumanoidAnimalVariant {
     WHITE(0),
     BLACK(1),

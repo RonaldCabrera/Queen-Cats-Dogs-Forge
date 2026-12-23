@@ -25,10 +25,13 @@ import net.pevori.queencats.item.ModItems;
 import net.pevori.queencats.sound.ModSounds;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.*;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.instance.SingletonAnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.RawAnimation;
 
 public class HumanoidCowEntity extends HumanoidAnimalEntity implements GeoEntity {
     protected AnimatableInstanceCache factory = new SingletonAnimatableInstanceCache(this);
@@ -53,45 +56,40 @@ public class HumanoidCowEntity extends HumanoidAnimalEntity implements GeoEntity
 
     @Override
     protected SoundEvent getAmbientSound() {
-        if(!QueenCats.enableCowSounds){
+        if (!QueenCats.enableCowSounds) {
             return ModSounds.HUMANOID_ENTITY_SILENT.get();
         }
-
         return ModSounds.HUMANOID_COW_AMBIENT.get();
     }
 
     @Override
     public SoundEvent getEatingSound(ItemStack stack) {
-        if(!QueenCats.enableCowSounds){
+        if (!QueenCats.enableCowSounds) {
             return ModSounds.HUMANOID_ENTITY_SILENT.get();
         }
-
         return ModSounds.HUMANOID_COW_EAT.get();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource source) {
-        if(!QueenCats.enableCowSounds){
+        if (!QueenCats.enableCowSounds) {
             return ModSounds.HUMANOID_ENTITY_SILENT.get();
         }
-
         return ModSounds.HUMANOID_COW_HURT.get();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        if(!QueenCats.enableCowSounds){
+        if (!QueenCats.enableCowSounds) {
             return ModSounds.HUMANOID_ENTITY_SILENT.get();
         }
-
         return ModSounds.HUMANOID_COW_DEATH.get();
     }
 
-    protected SoundEvent getMilkingSound(){
-        if(!QueenCats.enableCowSounds){
+    protected SoundEvent getMilkingSound() {
+        if (!QueenCats.enableCowSounds) {
             return ModSounds.HUMANOID_ENTITY_SILENT.get();
         }
-
         return ModSounds.HUMANOID_COW_MILK.get();
     }
 
@@ -100,37 +98,34 @@ public class HumanoidCowEntity extends HumanoidAnimalEntity implements GeoEntity
         this.playSound(SoundEvents.COW_STEP, 0.15f, 1.0f);
     }
 
-    private PlayState predicate(software.bernie.geckolib.core.animation.AnimationState animationState) {
+    private PlayState predicate(AnimationState<HumanoidCowEntity> animationState) {
         if (this.isSitting()) {
-            animationState.getController().setAnimation(RawAnimation.begin().then("animation.humanoidcow.sitting", Animation.LoopType.LOOP));
+            animationState.getController().setAnimation(RawAnimation.begin().thenLoop("animation.humanoidcow.sitting"));
             return PlayState.CONTINUE;
         }
 
         if (animationState.isMoving()) {
-            animationState.getController().setAnimation(RawAnimation.begin().then("animation.humanoidcow.walk", Animation.LoopType.LOOP));
+            animationState.getController().setAnimation(RawAnimation.begin().thenLoop("animation.humanoidcow.walk"));
             return PlayState.CONTINUE;
         }
 
-        animationState.getController().setAnimation(RawAnimation.begin().then("animation.humanoidcow.idle", Animation.LoopType.LOOP));
+        animationState.getController().setAnimation(RawAnimation.begin().thenLoop("animation.humanoidcow.idle"));
         return PlayState.CONTINUE;
     }
 
-    private PlayState attackPredicate(AnimationState state){
-        if(this.swinging && state.getController().getAnimationState().equals(AnimationController.State.STOPPED)){
+    private PlayState attackPredicate(AnimationState<HumanoidCowEntity> state) {
+        if (this.swinging && state.getController().getAnimationState().equals(AnimationController.State.STOPPED)) {
             state.getController().forceAnimationReset();
-            state.getController().setAnimation(RawAnimation.begin().then("animation.humanoidcow.attack", Animation.LoopType.PLAY_ONCE));
+            state.getController().setAnimation(RawAnimation.begin().thenPlay("animation.humanoidcow.attack"));
             this.swinging = false;
         }
-
         return PlayState.CONTINUE;
     }
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController(this, "controller",
-                0, this::predicate));
-        controllers.add(new AnimationController(this, "attackController",
-                0, this::attackPredicate));
+        controllers.add(new AnimationController<>(this, "controller", 0, this::predicate));
+        controllers.add(new AnimationController<>(this, "attackController", 0, this::attackPredicate));
     }
 
     @Override
@@ -142,7 +137,7 @@ public class HumanoidCowEntity extends HumanoidAnimalEntity implements GeoEntity
     protected static final EntityDataAccessor<Boolean> SITTING = SynchedEntityData.defineId(HumanoidCowEntity.class,
             EntityDataSerializers.BOOLEAN);
 
-    public void setSitting(boolean sitting){
+    public void setSitting(boolean sitting) {
         this.entityData.set(SITTING, sitting);
         this.setOrderedToSit(sitting);
     }
@@ -151,24 +146,14 @@ public class HumanoidCowEntity extends HumanoidAnimalEntity implements GeoEntity
         return this.entityData.get(SITTING);
     }
 
-    public boolean isMilkableVariant(){
+    public boolean isMilkableVariant() {
         HumanoidCowVariant variant = this.getVariant();
-
-        if(variant != HumanoidCowVariant.MOOSHROOM || variant != HumanoidCowVariant.MOOBLOOM){
-            return true;
-        }
-
-        return false;
+        return variant != HumanoidCowVariant.MOOSHROOM && variant != HumanoidCowVariant.MOOBLOOM;
     }
 
-    public boolean isStewableVariant(){
+    public boolean isStewableVariant() {
         HumanoidCowVariant variant = this.getVariant();
-
-        if(variant == HumanoidCowVariant.MOOSHROOM || variant == HumanoidCowVariant.MOOBLOOM){
-            return true;
-        }
-
-        return false;
+        return variant == HumanoidCowVariant.MOOSHROOM || variant == HumanoidCowVariant.MOOBLOOM;
     }
 
     @Override
@@ -186,20 +171,10 @@ public class HumanoidCowEntity extends HumanoidAnimalEntity implements GeoEntity
     }
 
     @Override
-    protected void defineSynchedData(){
-        super.defineSynchedData();
-        this.entityData.define(SITTING, false);
-        this.entityData.define(DATA_ID_TYPE_VARIANT, 0);
-    }
-
-    @Override
-    public Team getTeam() {
-        return super.getTeam();
-    }
-
-    @Override
-    public boolean canBeLeashed(Player pPlayer) {
-        return false;
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(SITTING, false);
+        builder.define(DATA_ID_TYPE_VARIANT, 0);
     }
 
     /* VARIANTS */

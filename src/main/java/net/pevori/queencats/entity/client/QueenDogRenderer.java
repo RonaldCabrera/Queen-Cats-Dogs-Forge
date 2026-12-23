@@ -15,13 +15,13 @@ public class QueenDogRenderer extends GeoEntityRenderer<QueenDogEntity> {
     public static final Map<HumanoidDogVariant, ResourceLocation> LOCATION_BY_VARIANT =
             Util.make(Maps.newEnumMap(HumanoidDogVariant.class), (map) -> {
                 map.put(HumanoidDogVariant.SHIRO,
-                        new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_dog/humanoid_dog_husky.png"));
+                        ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_dog/humanoid_dog_husky.png"));
                 map.put(HumanoidDogVariant.HUSKY,
-                        new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_dog/humanoid_dog_shiro.png"));
+                        ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_dog/humanoid_dog_shiro.png"));
                 map.put(HumanoidDogVariant.CREAM,
-                        new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_dog/humanoid_dog_cream.png"));
+                        ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_dog/humanoid_dog_cream.png"));
                 map.put(HumanoidDogVariant.GRAY,
-                        new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_dog/humanoid_dog_gray.png"));
+                        ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_dog/humanoid_dog_gray.png"));
 
             });
 
@@ -32,7 +32,7 @@ public class QueenDogRenderer extends GeoEntityRenderer<QueenDogEntity> {
     @Override
     public ResourceLocation getTextureLocation(QueenDogEntity instance) {
         if(instance.isDoog()){
-            return new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_dog/humanoid_dog_doog.png");
+            return ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_dog/humanoid_dog_doog.png");
         }
 
         return LOCATION_BY_VARIANT.get(instance.getVariant());

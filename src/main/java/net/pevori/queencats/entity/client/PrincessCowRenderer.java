@@ -15,15 +15,15 @@ public class PrincessCowRenderer extends GeoEntityRenderer<PrincessCowEntity> {
     public static final Map<HumanoidCowVariant, ResourceLocation> LOCATION_BY_VARIANT =
             Util.make(Maps.newEnumMap(HumanoidCowVariant.class), (map) -> {
                 map.put(HumanoidCowVariant.COFFEE,
-                        new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_cow/humanoid_cow_coffee.png"));
+                        ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_cow/humanoid_cow_coffee.png"));
                 map.put(HumanoidCowVariant.MILKSHAKE,
-                        new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_cow/humanoid_cow_milkshake.png"));
+                        ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_cow/humanoid_cow_milkshake.png"));
                 map.put(HumanoidCowVariant.MOOSHROOM,
-                        new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_cow/humanoid_cow_mooshroom.png"));
+                        ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_cow/humanoid_cow_mooshroom.png"));
                 map.put(HumanoidCowVariant.MOOBLOOM,
-                        new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_cow/humanoid_cow_moobloom.png"));
+                        ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_cow/humanoid_cow_moobloom.png"));
                 map.put(HumanoidCowVariant.WOOLY,
-                        new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_cow/humanoid_cow_wooly.png"));
+                        ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_cow/humanoid_cow_wooly.png"));
             });
 
     public PrincessCowRenderer(EntityRendererProvider.Context ctx) {

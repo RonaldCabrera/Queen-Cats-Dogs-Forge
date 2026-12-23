@@ -15,13 +15,13 @@ public class QueenBunnyRenderer extends GeoEntityRenderer<QueenBunnyEntity> {
     public static final Map<HumanoidBunnyVariant, ResourceLocation> LOCATION_BY_VARIANT =
             Util.make(Maps.newEnumMap(HumanoidBunnyVariant.class), (map) -> {
                 map.put(HumanoidBunnyVariant.COCOA,
-                        new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_bunny/humanoid_bunny_cocoa.png"));
+                        ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_bunny/humanoid_bunny_cocoa.png"));
                 map.put(HumanoidBunnyVariant.SNOW,
-                        new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_bunny/humanoid_bunny_snow.png"));
+                        ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_bunny/humanoid_bunny_snow.png"));
                 map.put(HumanoidBunnyVariant.SUNDAY,
-                        new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_bunny/humanoid_bunny_sunday.png"));
+                        ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_bunny/humanoid_bunny_sunday.png"));
                 map.put(HumanoidBunnyVariant.STRAWBERRY,
-                        new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_bunny/humanoid_bunny_strawberry.png"));
+                        ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_bunny/humanoid_bunny_strawberry.png"));
             });
 
     public QueenBunnyRenderer(EntityRendererProvider.Context ctx) {
@@ -31,7 +31,7 @@ public class QueenBunnyRenderer extends GeoEntityRenderer<QueenBunnyEntity> {
     @Override
     public ResourceLocation getTextureLocation(QueenBunnyEntity instance) {
         if(instance.isAlmond()){
-            return new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_bunny/humanoid_bunny_almond.png");
+            return ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_bunny/humanoid_bunny_almond.png");
         }
 
         return LOCATION_BY_VARIANT.get(instance.getVariant());

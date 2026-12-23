@@ -26,7 +26,7 @@ import net.pevori.queencats.item.ModItems;
 
 import javax.annotation.Nullable;
 
-public class QueenBunnyEntity extends HumanoidBunnyEntity{
+public class QueenBunnyEntity extends HumanoidBunnyEntity {
     public QueenBunnyEntity(EntityType<? extends HumanoidBunnyEntity> entityType, Level level) {
         super(entityType, level);
     }
@@ -45,7 +45,8 @@ public class QueenBunnyEntity extends HumanoidBunnyEntity{
         this.goalSelector.addGoal(1, new FloatGoal(this));
         this.goalSelector.addGoal(1, new SitWhenOrderedToGoal(this));
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2D, false));
-        this.goalSelector.addGoal(3, new FollowOwnerGoal(this, 1.0, 8.0f, 3.0f, false));        this.goalSelector.addGoal(3, new BreedGoal(this, 1.0));
+        this.goalSelector.addGoal(3, new FollowOwnerGoal(this, 1.0, 8.0f, 3.0f));
+        this.goalSelector.addGoal(3, new BreedGoal(this, 1.0));
         this.goalSelector.addGoal(3, new BreedGoal(this, 1.0));
         this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8.0f));
         this.goalSelector.addGoal(5, new TemptGoal(this, 1.0f, Ingredient.of(ModItems.GOLDEN_WHEAT.get()), false));
@@ -58,12 +59,12 @@ public class QueenBunnyEntity extends HumanoidBunnyEntity{
 
     @Nullable
     @Override
-    public AgeableMob getBreedOffspring(ServerLevel serverLevel, AgeableMob mob){
+    public AgeableMob getBreedOffspring(ServerLevel serverLevel, AgeableMob mob) {
         PrincessBunnyEntity baby = ModEntityTypes.PRINCESS_BUNNY.get().create(serverLevel);
         HumanoidBunnyVariant variant = Util.getRandom(HumanoidBunnyVariant.values(), this.random);
         baby.setVariant(variant);
 
-        if(this.isTame()){
+        if (this.isTame()) {
             baby.tame((Player) this.getOwner());
             baby.setOwnerUUID(this.getOwnerUUID());
         }
@@ -123,9 +124,7 @@ public class QueenBunnyEntity extends HumanoidBunnyEntity{
 
                 return InteractionResult.SUCCESS;
             }
-        }
-
-        else if (item == itemForTaming && !isTame()) {
+        } else if (item == itemForTaming && !isTame()) {
             if (level.isClientSide()) {
                 return InteractionResult.CONSUME;
             } else {
@@ -160,25 +159,17 @@ public class QueenBunnyEntity extends HumanoidBunnyEntity{
     }
 
     @Override
-    public void setTame(boolean tamed) {
-        super.setTame(tamed);
-        if(tamed){
-            getAttribute(Attributes.MAX_HEALTH).setBaseValue(60.0D);
-            getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(5.0D);
-            getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue((double) 0.3f);
-        }
-        else{
-            getAttribute(Attributes.MAX_HEALTH).setBaseValue(20.0D);
-            getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(2.0D);
-            getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue((double) 0.3f);
-        }
+    public void setTame(boolean tame, boolean applyTamingSideEffects) {
+        super.setTame(tame, applyTamingSideEffects);
+        getAttribute(Attributes.MAX_HEALTH).setBaseValue(tame ? 60.0D : 20.0D);
+        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(tame ? 5.0D : 2.0D);
+        getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.3f);
     }
 
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor p_146746_, DifficultyInstance p_146747_,
-                                        MobSpawnType p_146748_, @javax.annotation.Nullable SpawnGroupData p_146749_,
-                                        @Nullable CompoundTag p_146750_) {
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @org.jetbrains.annotations.Nullable SpawnGroupData spawnGroupData) {
         HumanoidBunnyVariant variant = Util.getRandom(HumanoidBunnyVariant.values(), this.random);
         setVariant(variant);
-        return super.finalizeSpawn(p_146746_, p_146747_, p_146748_, p_146749_, p_146750_);
+        return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
     }
 }

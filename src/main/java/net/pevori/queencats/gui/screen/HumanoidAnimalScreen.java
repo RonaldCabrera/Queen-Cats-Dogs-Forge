@@ -13,7 +13,7 @@ import net.pevori.queencats.entity.custom.HumanoidAnimalEntity;
 import net.pevori.queencats.gui.menu.HumanoidAnimalMenu;
 
 public class HumanoidAnimalScreen extends AbstractContainerScreen<HumanoidAnimalMenu> {
-    public static final ResourceLocation TEXTURE = new ResourceLocation(QueenCats.MOD_ID, "textures/gui/container/humanoid_animal.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/gui/container/humanoid_animal.png");
     private final HumanoidAnimalEntity entity;
 
     public HumanoidAnimalScreen(HumanoidAnimalMenu handler, Inventory inventory, Component text) {
@@ -22,7 +22,7 @@ public class HumanoidAnimalScreen extends AbstractContainerScreen<HumanoidAnimal
     }
 
     @Override
-    protected void renderBg(GuiGraphics matrices, float partialTick, int mouseX, int mouseY) {
+    protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
         RenderSystem.setShaderTexture(0, TEXTURE);
@@ -35,23 +35,33 @@ public class HumanoidAnimalScreen extends AbstractContainerScreen<HumanoidAnimal
         }*/
 
         // Draws the background of the inventory.
-        matrices.blit(TEXTURE, x, y, 0,0, imageWidth, imageHeight);
+        guiGraphics.blit(TEXTURE, x, y, 0,0, imageWidth, imageHeight);
 
         // Draws the entity inventory slots.
-        matrices.blit(TEXTURE,x + 61, y + 17, 0, this.imageHeight, 6 * 18, 54);
+        guiGraphics.blit(TEXTURE,x + 61, y + 17, 0, this.imageHeight, 6 * 18, 54);
 
         // Draws the player inventory and hotbar slots.
-        matrices.blit(TEXTURE,x + 7, y + 35, 0, this.imageHeight + 54, 18, 18);
+        guiGraphics.blit(TEXTURE,x + 7, y + 35, 0, this.imageHeight + 54, 18, 18);
 
         // Draws the entity render in the black box.
-        InventoryScreen.renderEntityInInventoryFollowsMouse(matrices,x + 42, y + 66, 20, (float)(x + 51) - mouseX, (float)(y + 75 - 50) - mouseY, this.entity);
-    }
+        InventoryScreen.renderEntityInInventoryFollowsMouse(
+                guiGraphics,
+                x + 12,
+                y + 8,
+                x + 72,
+                y + 74,
+                20,
+                0.0625F,
+                mouseX,
+                mouseY,
+                this.entity
+        );    }
 
     @Override
-    public void render(GuiGraphics matrices, int mouseX, int mouseY, float delta) {
-        renderBackground(matrices);
-        super.render(matrices, mouseX, mouseY, delta);
-        renderTooltip(matrices, mouseX, mouseY);
+    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        renderBackground(guiGraphics, mouseX, mouseY, partialTick);
+        super.render(guiGraphics, mouseX, mouseY, partialTick);
+        renderTooltip(guiGraphics, mouseX, mouseY);
     }
 
     @Override

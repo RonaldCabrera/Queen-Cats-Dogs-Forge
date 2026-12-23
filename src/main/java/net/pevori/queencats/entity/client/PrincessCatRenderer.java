@@ -15,13 +15,13 @@ public class PrincessCatRenderer extends GeoEntityRenderer<PrincessCatEntity> {
     public static final Map<HumanoidCatVariant, ResourceLocation> LOCATION_BY_VARIANT =
             Util.make(Maps.newEnumMap(HumanoidCatVariant.class), (map) -> {
                 map.put(HumanoidCatVariant.WHITE,
-                        new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_cat/humanoid_cat_white.png"));
+                        ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_cat/humanoid_cat_white.png"));
                 map.put(HumanoidCatVariant.BLACK,
-                        new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_cat/humanoid_cat_black.png"));
+                        ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_cat/humanoid_cat_black.png"));
                 map.put(HumanoidCatVariant.CALICO,
-                        new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_cat/humanoid_cat_calico.png"));
+                        ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_cat/humanoid_cat_calico.png"));
                 map.put(HumanoidCatVariant.CALLAS,
-                        new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_cat/humanoid_cat_callas.png"));
+                        ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_cat/humanoid_cat_callas.png"));
             });
 
     public PrincessCatRenderer(EntityRendererProvider.Context ctx) {
@@ -32,7 +32,7 @@ public class PrincessCatRenderer extends GeoEntityRenderer<PrincessCatEntity> {
     @Override
     public ResourceLocation getTextureLocation(PrincessCatEntity instance) {
         if(instance.isMogu()){
-            return new ResourceLocation(QueenCats.MOD_ID, "textures/entity/queen_cat/humanoid_cat_mogu.png");
+            return ResourceLocation.fromNamespaceAndPath(QueenCats.MOD_ID, "textures/entity/queen_cat/humanoid_cat_mogu.png");
         }
 
         return LOCATION_BY_VARIANT.get(instance.getVariant());

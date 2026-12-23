@@ -74,7 +74,7 @@ public class KemomimiPotion extends GlintedItem {
 
         humanoid.setPersistenceRequired();
         humanoid.setOwnerUUID(player.getUUID());
-        humanoid.setTame(true);
+        humanoid.setTame(true, false);
         humanoid.setOrderedToSit(true);
 
         animal.getCommandSenderWorld().addFreshEntity(humanoid);

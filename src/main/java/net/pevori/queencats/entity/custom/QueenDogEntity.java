@@ -45,7 +45,8 @@ public class QueenDogEntity  extends HumanoidDogEntity{
         this.goalSelector.addGoal(1, new FloatGoal(this));
         this.goalSelector.addGoal(1, new SitWhenOrderedToGoal(this));
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2D, false));
-        this.goalSelector.addGoal(3, new FollowOwnerGoal(this, 1.0, 8.0f, 3.0f, false));        this.goalSelector.addGoal(3, new BreedGoal(this, 1.0));
+        this.goalSelector.addGoal(3, new FollowOwnerGoal(this, 1.0, 8.0f, 3.0f));
+        this.goalSelector.addGoal(3, new BreedGoal(this, 1.0));
         this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8.0f));
         this.goalSelector.addGoal(5, new TemptGoal(this, 1.0f, Ingredient.of(ModItems.GOLDEN_BONE.get()), false));
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
@@ -159,26 +160,17 @@ public class QueenDogEntity  extends HumanoidDogEntity{
 
 
     @Override
-    public void setTame(boolean tamed) {
-        super.setTame(tamed);
-        if(tamed){
-            getAttribute(Attributes.MAX_HEALTH).setBaseValue(60.0D);
-            getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(5.0D);
-            getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue((double) 0.3f);
-        }
-        else{
-            getAttribute(Attributes.MAX_HEALTH).setBaseValue(20.0D);
-            getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(2.0D);
-            getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue((double) 0.3f);
-        }
+    public void setTame(boolean tame, boolean applyTamingSideEffects) {
+        super.setTame(tame, applyTamingSideEffects);
+        getAttribute(Attributes.MAX_HEALTH).setBaseValue(tame ? 60.0D : 20.0D);
+        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(tame ? 5.0D : 2.0D);
+        getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.3f);
     }
 
-    /* VARIANTS */
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor p_146746_, DifficultyInstance p_146747_,
-                                        MobSpawnType p_146748_, @Nullable SpawnGroupData p_146749_,
-                                        @Nullable CompoundTag p_146750_) {
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, @org.jetbrains.annotations.Nullable SpawnGroupData spawnGroupData) {
         HumanoidDogVariant variant = Util.getRandom(HumanoidDogVariant.values(), this.random);
         setVariant(variant);
-        return super.finalizeSpawn(p_146746_, p_146747_, p_146748_, p_146749_, p_146750_);
+        return super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
     }
 }

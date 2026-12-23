@@ -1,53 +1,34 @@
 package net.pevori.queencats.gui.menu;
 
-import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraftforge.common.extensions.IForgeMenuType;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.network.IContainerFactory;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.network.IContainerFactory;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import net.pevori.queencats.QueenCats;
 import net.pevori.queencats.gui.screen.HumanoidAnimalScreen;
 
 public class ModMenuTypes {
     public static final DeferredRegister<MenuType<?>> MENUS =
-            DeferredRegister.create(ForgeRegistries.MENU_TYPES, QueenCats.MOD_ID);
+            DeferredRegister.create(Registries.MENU, QueenCats.MOD_ID);
 
-    public static final RegistryObject<MenuType<HumanoidAnimalMenu>> HUMANOID_ANIMAL_MENU =
+    public static final DeferredHolder<MenuType<?>, MenuType<HumanoidAnimalMenu>> HUMANOID_ANIMAL_MENU =
             registerMenuType(HumanoidAnimalMenu::new, "humanoid_animal_menu");
 
-
-    private static <T extends AbstractContainerMenu>RegistryObject<MenuType<T>> registerMenuType(
+    private static <T extends AbstractContainerMenu> DeferredHolder<MenuType<?>, MenuType<T>> registerMenuType(
             IContainerFactory<T> factory, String name) {
-        return MENUS.register(name, () -> IForgeMenuType.create(factory));
+        return MENUS.register(name, () -> IMenuTypeExtension.create(factory));
     }
 
     public static void register(IEventBus eventBus) {
         MENUS.register(eventBus);
     }
 
-    public static void menuSetup(final FMLCommonSetupEvent event)
-    {
-        MenuScreens.register(ModMenuTypes.HUMANOID_ANIMAL_MENU.get(), HumanoidAnimalScreen::new);
+    public static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(HUMANOID_ANIMAL_MENU.get(), HumanoidAnimalScreen::new);
     }
-
-    public static void registerScreen(FMLClientSetupEvent event){
-        event.enqueueWork(
-                () -> MenuScreens.register(HUMANOID_ANIMAL_MENU.get(), HumanoidAnimalScreen::new)
-        );
-    }
-
-//    public static final DeferredRegister<MenuType<?>> CONTAINERS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, QueenCats.MOD_ID);
-//    //public static final ResourceLocation HUMANOID_ANIMAL_SCREEN = new ResourceLocation(QueenCats.MOD_ID, "humanoid_animal_screen");
-//    public static RegistryObject<MenuType<HumanoidAnimalMenu>> HUMANOID_ANIMAL_SCREEN_HANDLER = null;
-//
-//    public static void registerScreenHandler(){
-//        HUMANOID_ANIMAL_SCREEN_HANDLER = CONTAINERS.register("humanoid_animal_screen_handler", () -> IForgeMenuType.create(HumanoidAnimalMenu::new));
-//    }
-//
 }

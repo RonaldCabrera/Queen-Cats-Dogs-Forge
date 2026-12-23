@@ -41,7 +41,7 @@ public class PrincessSheepEntity extends HumanoidSheepEntity {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, new SitWhenOrderedToGoal(this));
         this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.25D, false));
-        this.goalSelector.addGoal(3, new FollowOwnerGoal(this, 1.0D, 10.0f, 2.0f, false));
+        this.goalSelector.addGoal(3, new FollowOwnerGoal(this, 1.0D, 10.0f, 2.0f));
         this.goalSelector.addGoal(5, new TemptGoal(this, 1.0D, Ingredient.of(ModItems.GOLDEN_WHEAT.get()), false));
         this.goalSelector.addGoal(5, new MoveBackToVillageGoal(this, 1.0D, false));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0D, 1.0f));
@@ -53,10 +53,10 @@ public class PrincessSheepEntity extends HumanoidSheepEntity {
     }
 
     @Override
-    public void setTame(boolean tamed) {
-        super.setTame(tamed);
-        getAttribute(Attributes.MAX_HEALTH).setBaseValue(tamed ? 40.0D : 20.0D);
-        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(tamed ? 3.5D : 2.0D);
+    public void setTame(boolean tame, boolean applyTamingSideEffects) {
+        super.setTame(tame, applyTamingSideEffects);
+        getAttribute(Attributes.MAX_HEALTH).setBaseValue(tame ? 40.0D : 20.0D);
+        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(tame ? 3.5D : 2.0D);
         getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.3f);
     }
 

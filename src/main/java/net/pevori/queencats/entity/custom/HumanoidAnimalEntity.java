@@ -21,10 +21,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 
-import net.minecraftforge.network.NetworkHooks;
 import net.pevori.queencats.entity.variants.HumanoidAnimalVariant;
 import net.pevori.queencats.gui.menu.HumanoidAnimalMenu;
 import org.jetbrains.annotations.Nullable;
@@ -73,10 +73,11 @@ public class HumanoidAnimalEntity extends TamableAnimal implements ContainerList
         }
 
         if (!this.level().isClientSide() && this.isOwnedBy(player) && player instanceof ServerPlayer serverPlayer && player.isShiftKeyDown()) {
-            NetworkHooks.openScreen(serverPlayer, this, buf -> {
+            serverPlayer.openMenu(this, buf -> {
                 buf.writeInt(this.getId());
                 buf.writeInt(this.getId());
             });
+
             return InteractionResult.sidedSuccess(this.level().isClientSide());
         }
 
@@ -117,7 +118,7 @@ public class HumanoidAnimalEntity extends TamableAnimal implements ContainerList
         if(!this.level().isClientSide()){
             if (this.isValidArmor(stack)) {
                 this.inventory.setItem(0, new ItemStack(stack.getItem()));
-                this.playSound(SoundEvents.ARMOR_EQUIP_GENERIC, 0.5F, 1.0F);
+                this.playSound(SoundEvents.ARMOR_EQUIP_GENERIC.value(), 0.5F, 1.0F);
                 equipArmor(stack);
                 this.inventory.setChanged();
 
@@ -164,9 +165,9 @@ public class HumanoidAnimalEntity extends TamableAnimal implements ContainerList
     protected void dropEquipment() {
         super.dropEquipment();
         if (this.inventory != null) {
-            for(int i = 0; i < this.inventory.getContainerSize(); ++i) {
+            for (int i = 0; i < this.inventory.getContainerSize(); ++i) {
                 ItemStack itemStack = this.inventory.getItem(i);
-                if (!itemStack.isEmpty() && !EnchantmentHelper.hasVanishingCurse(itemStack)) {
+                if (!itemStack.isEmpty() && !EnchantmentHelper.has(itemStack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) {
                     this.spawnAtLocation(itemStack);
                 }
             }
@@ -188,7 +189,7 @@ public class HumanoidAnimalEntity extends TamableAnimal implements ContainerList
         this.syncInventoryToFlags();
 
         if (this.age > 20 && !previouslyEquipped && this.hasArmorInSlot()) {
-            this.playSound(SoundEvents.ARMOR_EQUIP_GENERIC, 0.5F, 1.0F);
+            this.playSound(SoundEvents.ARMOR_EQUIP_GENERIC.value(), 0.5F, 1.0F);
         }
     }
 
@@ -199,16 +200,17 @@ public class HumanoidAnimalEntity extends TamableAnimal implements ContainerList
         ListTag listTag = new ListTag();
 
         // Writes the armor slot (slot 0)
-        if (!this.inventory.getItem(0).isEmpty()) {
-            nbt.put(ARMOR_KEY, this.inventory.getItem(0).save(new CompoundTag()));
+        ItemStack armorStack = this.inventory.getItem(0);
+        if (!armorStack.isEmpty()) {
+            nbt.put(ARMOR_KEY, armorStack.save(this.registryAccess()));
         }
 
-        for(int i = 1; i < this.inventory.getContainerSize(); ++i) {
+        for (int i = 1; i < this.inventory.getContainerSize(); ++i) {
             ItemStack itemStack = this.inventory.getItem(i);
             if (!itemStack.isEmpty()) {
                 CompoundTag compoundtag = new CompoundTag();
-                compoundtag.putByte(SLOT_KEY, (byte)i);
-                itemStack.save(compoundtag);
+                compoundtag.putByte(SLOT_KEY, (byte) i);
+                itemStack.save(this.registryAccess(), compoundtag);
                 listTag.add(compoundtag);
             }
         }
@@ -223,7 +225,7 @@ public class HumanoidAnimalEntity extends TamableAnimal implements ContainerList
 
         // Reads the armor slot (slot 0)
         if (nbt.contains(ARMOR_KEY, 10)) {
-            ItemStack itemStack = ItemStack.of(nbt.getCompound(ARMOR_KEY));
+            ItemStack itemStack = ItemStack.parseOptional(this.registryAccess(), nbt.getCompound(ARMOR_KEY));
 
             if (!itemStack.isEmpty() && this.isValidArmor(itemStack)) {
                 this.inventory.setItem(0, itemStack);
@@ -232,13 +234,18 @@ public class HumanoidAnimalEntity extends TamableAnimal implements ContainerList
         }
 
         // Reads the rest of the inventory (slot 2 to 18th)
-        for(int i = 0; i < nbtList.size(); ++i) {
+        for (int i = 0; i < nbtList.size(); ++i) {
             CompoundTag compoundtag = nbtList.getCompound(i);
             int j = compoundtag.getByte(SLOT_KEY) & 255;
             if (j >= 1 && j < this.inventory.getContainerSize()) {
-                this.inventory.setItem(j, ItemStack.of(compoundtag));
+                this.inventory.setItem(j, ItemStack.parseOptional(this.registryAccess(), compoundtag));
             }
         }
+    }
+
+    @Override
+    public boolean isFood(ItemStack itemStack) {
+        return false;
     }
 
     protected void setInventory(SimpleContainer inventory){
@@ -302,9 +309,9 @@ public class HumanoidAnimalEntity extends TamableAnimal implements ContainerList
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(SITTING, false);
-        this.entityData.define(DATA_ID_TYPE_VARIANT, 0);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(SITTING, false);
+        builder.define(DATA_ID_TYPE_VARIANT, 0);
     }
 }
